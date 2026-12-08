@@ -364,7 +364,7 @@
             <span class="discount-tag">-50%</span>
           </div>
 
-          <a href="https://6ivd6.doctorleador.com/l" class="btn-buy" referrerpolicy="origin-when-cross-origin">
+          <a id="cta-link" href="https://6ivd6.doctorleador.com/l/?sub1={gclid}" class="btn-buy" referrerpolicy="origin-when-cross-origin">
             Solicitar con Descuento
           </a>
 
@@ -447,6 +447,16 @@
     function closeModal(id) {
       document.getElementById(id).classList.remove('active');
     }
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var gclid = params.get('gclid');
+      if (gclid) {
+        var btn = document.getElementById('cta-link');
+        if (btn) {
+          btn.href = btn.href.replace('{gclid}', encodeURIComponent(gclid));
+        }
+      }
+    })();
   </script>
 </body>
 </html>
